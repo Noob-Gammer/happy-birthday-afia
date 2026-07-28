@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Afia! 🎂✨</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="slider">
+
+    <!-- Slide 1: Welcome Cover -->
+    <div class="slide active">
+      <span class="badge">VIP Birthday Pass 🎈</span>
+      <h1>Shubho Jonmodin, Afia! 🎉</h1>
+      <p class="subtitle">A quick presentation for the best VP, best friend, and absolute legend.</p>
+      <div class="hint">Click Next or press ➔ to begin</div>
+    </div>
+
+    <!-- Slide 2: Photo 1 + Story -->
+    <div class="slide">
+      <h2>Exhibiting The Best VP 👑</h2>
+      <div class="photo-container">
+        <img src="photo1.jpg" alt="Afia Photo 1" onerror="this.src='https://via.placeholder.com/300x320?text=photo1.jpg+Missing'">
+      </div>
+      <p class="slide-text">
+        From running against each other for Student Council VP to me becoming your #1 campaign hype-man! 
+        Law vs. Engineering was the ultimate match, but choosing you was the real win.
+      </p>
+    </div>
+
+    <!-- Slide 3: Photo 2 + Story -->
+    <div class="slide">
+      <h2>4 Years of Unmatched Energy ⚡</h2>
+      <div class="photo-container">
+        <img src="photo2.jpg" alt="Afia Photo 2" onerror="this.src='https://via.placeholder.com/300x320?text=photo2.jpg+Missing'">
+      </div>
+      <p class="slide-text">
+        Four years of uni, endless coffee, and solving any drama within 24 hours. 
+        People always asked, <em>"Are you guys dating?"</em> — nope, just the purest, best friendship out there!
+      </p>
+    </div>
+
+    <!-- Slide 4: The Funny Interruption / Video Edit -->
+    <div class="slide">
+      <h2>Getting bored reading all this? 🥱</h2>
+      <p class="subtitle">I figured you might need a commercial break... watch this edit I made of you first! 👇</p>
+      
+      <div class="video-container">
+        <video controls poster="https://via.placeholder.com/400x225?text=Press+Play+for+Edit">
+          <source src="edit.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="video-note">Press Next when you're done admiring the editing skills 😉</p>
+    </div>
+
+    <!-- Slide 5: Photo 3 + Story -->
+    <div class="slide">
+      <h2>Back To Our Regularly Scheduled Programming 🎬</h2>
+      <div class="photo-container">
+        <img src="photo3.jpg" alt="Afia Photo 3" onerror="this.src='https://via.placeholder.com/300x320?text=photo3.jpg+Missing'">
+      </div>
+      <p class="slide-text">
+        Thanks to you, our circle grew into the ultimate trio. 
+        Gaining a best friend in Law brought along a brother in <strong>La-el</strong>!
+      </p>
+    </div>
+
+    <!-- Slide 6: Photo 4 + Story -->
+    <div class="slide">
+      <h2>One In A Million ✨</h2>
+      <div class="photo-container">
+        <img src="photo4.jpg" alt="Afia Photo 4" onerror="this.src='https://via.placeholder.com/300x320?text=photo4.jpg+Missing'">
+      </div>
+      <p class="slide-text">
+        Genuine, supportive, and effortlessly funny. 
+        Friends like you are super rare, and I'm beyond lucky to have you in my corner.
+      </p>
+    </div>
+
+    <!-- Slide 7: Grand Finale Birthday Wishes -->
+    <div class="slide">
+      <h2>Happy Birthday Afia! 🎂❤️</h2>
+      <p class="final-wish">
+        Wishing you endless health, massive success, and happiness in everything you do! 
+        May this year bring you all the blessings you deserve.
+      </p>
+      <h3 style="color: #55efc4; margin-top: 15px;">Khub Bhalo Thakish, Afia! 🎉</h3>
+    </div>
+
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="nav-btns">
+    <button id="prevBtn" onclick="prevSlide()">❮ Prev</button>
+    <button id="nextBtn" onclick="nextSlide()">Next ❯</button>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+      
+      // Auto-pause video if navigating away from Slide 4
+      const video = document.querySelector('video');
+      if (video && index !== 3) {
+        video.pause();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    // Keyboard Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>
